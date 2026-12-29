@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Design tokens. Rebrand the whole site by editing this block. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #141210;
+  --color-muted: #4a423b;
+  --color-linen: #f3efea;
+  --color-sand: #e6dfd5;
+  --color-stone: #eae2d7;
+  --color-placeholder: #e9e1d6;
+  --color-espresso: #1a1715;
+  --color-ivory: #f5f1ec;
+  --color-terracotta: #b8522a;
+  --color-terracotta-deep: #96401e;
+  --color-terracotta-light: #e58a5e;
+  --color-line: #d3c8ba;
+  --color-edge: #a89a89;
+  --color-control: #8a7d70;
+  --color-error: #a32020;
+
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+
+  --text-display: clamp(2.625rem, 1.6rem + 4.2vw, 4.75rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 600;
+  --text-title: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.025em;
+  --text-title--font-weight: 600;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+
+  --animate-row-in: row-in 220ms ease-out;
+  @keyframes row-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  /* Keeps section headings clear of the sticky header. */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  /* The page behind an open drawer should neither scroll nor jump sideways. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  html:has(dialog[open]) body {
+    padding-right: var(--scrollbar-width, 0px);
+  }
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
